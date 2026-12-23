@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "assessment_id": "synthetic-review-01",
+  "scope": {
+    "authorized_assets": ["fictional-notes-service"],
+    "allowed_actions": ["read supplied local synthetic evidence"],
+    "excluded_assets": ["production and third-party services"]
+  },
+  "coverage": [
+    {"area": "authorization", "asset": "fictional-notes-service", "state": "checked", "basis": "synthetic review fixture only"},
+    {"area": "deployment", "asset": "fictional-notes-service", "state": "blocked", "basis": "deployment configuration not provided"}
+  ],
+  "findings": [
+    {
+      "id": "SYN-001",
+      "title": "Tenant boundary not demonstrated by supplied tests",
+      "asset": "fictional-notes-service",
+      "status": "suspected",
+      "severity": "high",
+      "confidence": "low",
+      "evidence": [{"kind": "indirect", "purpose": "context", "locator": "fixture: synthetic test inventory", "basis": "No tenant-denial test in supplied fictional inventory"}],
+      "impact": "Potential unauthorized access if server enforcement is absent; not established.",
+      "remediation": "Review server-side policy and add isolated synthetic denial tests.",
+      "priority_rationale": "Potential high impact; validate before claiming a failure.",
+      "verification": {"state": "not-run", "basis": "No runtime or test execution evidence", "independent": "no"}
+    }
+  ],
+  "limitations": ["This is a fictional report used for validator testing; no real system was assessed."]
+}

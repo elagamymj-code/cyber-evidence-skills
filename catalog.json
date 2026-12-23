@@ -1,0 +1,245 @@
+{
+  "version": "0.1.1",
+  "skills": [
+    {
+      "name": "security-orchestrator",
+      "category": "Assessment",
+      "description": "Coordinate a scoped defensive cybersecurity assessment across specialists; use for a full audit, security health check, or release-readiness decision. Not for a single narrow review; use the matching specialist skill.",
+      "path": "skills/security-orchestrator/SKILL.md",
+      "related": [
+        "threat-model",
+        "evidence-report",
+        "patch-verification",
+        "vulnerability-triage"
+      ],
+      "example": "Review a supplied architecture and repository inventory for readiness. If deployment settings are missing, report infrastructure as blocked."
+    },
+    {
+      "name": "scope-and-safety",
+      "category": "Governance",
+      "description": "Establish written authorization, asset boundaries, data rules and stop conditions before defensive assessment; use when scope is unclear or when a security task involves external systems, sensitive data or live changes. Not for performing the technical review once scope is clear; use security-orchestrator or a specialist.",
+      "path": "skills/scope-and-safety/SKILL.md",
+      "related": [
+        "security-orchestrator",
+        "evidence-report"
+      ],
+      "example": "User supplies a staging repository and mentions a third-party production URL; analyze only supplied repo and mark the URL out of scope."
+    },
+    {
+      "name": "threat-model",
+      "category": "Design",
+      "description": "Develop an evidence-grounded threat model for software, services and architectures; use for design review, trust boundaries, abuse cases and control prioritization before implementation. Not for reviewing implemented code; use secure-code-review.",
+      "path": "skills/threat-model/SKILL.md",
+      "related": [
+        "authz-identity-review",
+        "data-protection-review",
+        "ai-agent-hardening"
+      ],
+      "example": "Model a fictional multi-tenant notes service with an API and object storage; mark deployment assumptions and tenant isolation requirements."
+    },
+    {
+      "name": "secure-code-review",
+      "category": "Application security",
+      "description": "Review authorized source code and diffs for exploitable security weaknesses, unsafe defaults and insecure control paths using read-only analysis; use for code reviews and pull requests. Not for design-only reviews (use threat-model) or access-policy matrices (use authz-identity-review).",
+      "path": "skills/secure-code-review/SKILL.md",
+      "related": [
+        "authz-identity-review",
+        "api-web-security",
+        "patch-verification"
+      ],
+      "example": "Review a supplied authorization diff and identify whether an unchanged upstream policy enforces the missing check."
+    },
+    {
+      "name": "authz-identity-review",
+      "category": "Application security",
+      "description": "Assess authentication, authorization, session lifecycle, service identities and tenant isolation; use for RBAC, OAuth/OIDC designs, access matrices and permission changes. Not for general code weaknesses (use secure-code-review) or cloud resource configuration (use cloud-iac-review).",
+      "path": "skills/authz-identity-review/SKILL.md",
+      "related": [
+        "api-web-security",
+        "cloud-iac-review",
+        "patch-verification"
+      ],
+      "example": "Compare a fictional employee role matrix with supplied API policies; mark policy inheritance unresolved if unavailable."
+    },
+    {
+      "name": "api-web-security",
+      "category": "Application security",
+      "description": "Review web and API implementations, specifications and authorized local test evidence for defensive controls; use for HTTP services, APIs, browser-facing interfaces and multi-tenant endpoints. Not for role and permission model design (use authz-identity-review) or non-HTTP code (use secure-code-review).",
+      "path": "skills/api-web-security/SKILL.md",
+      "related": [
+        "authz-identity-review",
+        "secure-code-review",
+        "patch-verification"
+      ],
+      "example": "Review a fictional order service API contract for data exposure and missing authorization evidence, without connecting to a server."
+    },
+    {
+      "name": "dependency-risk-review",
+      "category": "Supply chain",
+      "description": "Analyze dependency manifests, lockfiles, SBOMs and provided advisory data for component risk, update scope and reachability; use for SCA, dependency upgrades and vulnerability backlogs. Not for build or release pipelines (use ci-supply-chain-review) or ranking a mixed findings backlog (use vulnerability-triage).",
+      "path": "skills/dependency-risk-review/SKILL.md",
+      "related": [
+        "vulnerability-triage",
+        "ci-supply-chain-review",
+        "patch-verification"
+      ],
+      "example": "Review a synthetic lockfile alongside a supplied fictional advisory range; distinguish production dependency from test-only dependency."
+    },
+    {
+      "name": "ci-supply-chain-review",
+      "category": "Supply chain",
+      "description": "Review build systems, package publishing, GitHub Actions and release provenance for supply-chain integrity; use for CI/CD hardening and release workflow audits. Not for library advisory matching (use dependency-risk-review).",
+      "path": "skills/ci-supply-chain-review/SKILL.md",
+      "related": [
+        "dependency-risk-review",
+        "secrets-exposure-response",
+        "patch-verification"
+      ],
+      "example": "Review a supplied fictional PR-release pipeline; note which branch protection settings cannot be determined from YAML."
+    },
+    {
+      "name": "cloud-iac-review",
+      "category": "Infrastructure",
+      "description": "Review supplied cloud IAM policies and infrastructure-as-code for exposed resources, least privilege, isolation and operational safeguards; use for Terraform, Kubernetes, cloud configurations and containers. Not for application source code (use secure-code-review) or restore readiness (use recovery-readiness).",
+      "path": "skills/cloud-iac-review/SKILL.md",
+      "related": [
+        "authz-identity-review",
+        "data-protection-review",
+        "recovery-readiness"
+      ],
+      "example": "Review a fictional storage and workload manifest; mark actual cloud ACLs unknown when only IaC is supplied."
+    },
+    {
+      "name": "secrets-exposure-response",
+      "category": "Operational security",
+      "description": "Assess possible accidental credential exposure in supplied files or redacted scan output; use for suspected committed keys, logs containing secrets, or credential hygiene response. Not for broader compromise investigation (use incident-triage).",
+      "path": "skills/secrets-exposure-response/SKILL.md",
+      "related": [
+        "incident-triage",
+        "ci-supply-chain-review",
+        "evidence-report"
+      ],
+      "example": "Given a redacted candidate in a fictional log, report the location and recommend owner-led rotation; do not request the value."
+    },
+    {
+      "name": "ai-agent-hardening",
+      "category": "AI security",
+      "description": "Assess an LLM application or agent architecture for trust-boundary failures, excessive permissions, unintended tool use, data leakage and unsafe memory; use for agentic systems, RAG and tool-using assistants. Not for vetting a third-party skill or MCP server before adoption (use skill-mcp-review).",
+      "path": "skills/ai-agent-hardening/SKILL.md",
+      "related": [
+        "skill-mcp-review",
+        "data-protection-review",
+        "threat-model"
+      ],
+      "example": "Review a fictional RAG agent with calendar and email tools; require explicit confirmation for messages and restricted retrieval."
+    },
+    {
+      "name": "skill-mcp-review",
+      "category": "AI security",
+      "description": "Inspect a supplied AI skill, plugin, agent configuration or MCP server manifest before adoption; use for third-party skill supply chain, permission drift and tool trust reviews. Not for hardening your own agent architecture (use ai-agent-hardening).",
+      "path": "skills/skill-mcp-review/SKILL.md",
+      "related": [
+        "ai-agent-hardening",
+        "ci-supply-chain-review",
+        "evidence-report"
+      ],
+      "example": "Inspect a local fictional MCP manifest that requests write access despite a read-only use case; mark it hold without executing."
+    },
+    {
+      "name": "vulnerability-triage",
+      "category": "Risk management",
+      "description": "Prioritize verified and suspected findings using impact, confidence, exposure, reachability and dated vulnerability intelligence; use for vulnerability management and remediation backlogs. Not for discovering new weaknesses (use a review skill) or confirming a fix (use patch-verification).",
+      "path": "skills/vulnerability-triage/SKILL.md",
+      "related": [
+        "dependency-risk-review",
+        "patch-verification",
+        "evidence-report"
+      ],
+      "example": "Prioritize two synthetic finding records: a confirmed public-data leak and an uncertain internal configuration concern; explain uncertainty."
+    },
+    {
+      "name": "patch-verification",
+      "category": "Quality assurance",
+      "description": "Verify whether an authorized security remediation closes its original failure condition without harmful regressions; use after patches, configuration fixes and security-sensitive pull requests. Not for first-time code review (use secure-code-review).",
+      "path": "skills/patch-verification/SKILL.md",
+      "related": [
+        "secure-code-review",
+        "authz-identity-review",
+        "evidence-report"
+      ],
+      "example": "Compare a fictional permission fix to its original failure; if tests only cover allowed users, report missing denial evidence."
+    },
+    {
+      "name": "incident-triage",
+      "category": "Security operations",
+      "description": "Structure defensive incident triage from supplied logs and reports, separating observed events from hypotheses; use for suspected compromises, security alerts and containment planning. Not for a single suspicious message (use phishing-triage) or routine vulnerability ranking (use vulnerability-triage).",
+      "path": "skills/incident-triage/SKILL.md",
+      "related": [
+        "secrets-exposure-response",
+        "detection-coverage-review",
+        "recovery-readiness"
+      ],
+      "example": "Review sanitized fictional alert timestamps, identity events and an ambiguous login; keep attribution unknown."
+    },
+    {
+      "name": "phishing-triage",
+      "category": "Security operations",
+      "description": "Assess suspected phishing using provided email headers, text, screenshots and redacted indicators; use for suspicious messages, credential-theft reports and defensive awareness. Not for a confirmed account or host compromise (use incident-triage).",
+      "path": "skills/phishing-triage/SKILL.md",
+      "related": [
+        "incident-triage",
+        "secrets-exposure-response",
+        "evidence-report"
+      ],
+      "example": "Analyze a fictional invoice screenshot asking for an unexpected transfer; recommend independent vendor verification."
+    },
+    {
+      "name": "detection-coverage-review",
+      "category": "Security operations",
+      "description": "Review defensive monitoring controls, event schemas, alert quality and evidence coverage; use for SOC readiness, log pipeline design, detection gaps and alert tuning. Not for handling a live alert (use incident-triage).",
+      "path": "skills/detection-coverage-review/SKILL.md",
+      "related": [
+        "incident-triage",
+        "data-protection-review",
+        "evidence-report"
+      ],
+      "example": "Review a fictional log pipeline that lacks consistent identity IDs; propose field normalization and offline test cases."
+    },
+    {
+      "name": "data-protection-review",
+      "category": "Data governance",
+      "description": "Assess sensitive-data handling, access controls, encryption policies, retention, logs and third-party egress; use for privacy-by-design and data exposure reviews. Not for backup and restore readiness (use recovery-readiness) or legal compliance opinions.",
+      "path": "skills/data-protection-review/SKILL.md",
+      "related": [
+        "cloud-iac-review",
+        "ai-agent-hardening",
+        "evidence-report"
+      ],
+      "example": "Review a fictional support platform retaining full messages in debug logs; identify minimization and retention gaps."
+    },
+    {
+      "name": "recovery-readiness",
+      "category": "Resilience",
+      "description": "Evaluate backup, restore, resilience and incident recovery plans based on supplied evidence; use for disaster recovery, ransomware resilience and business continuity preparedness. Not for an incident in progress (use incident-triage).",
+      "path": "skills/recovery-readiness/SKILL.md",
+      "related": [
+        "incident-triage",
+        "cloud-iac-review",
+        "security-orchestrator"
+      ],
+      "example": "Review a fictional service with nightly backup logs but no restore drill; report readiness as insufficiently demonstrated."
+    },
+    {
+      "name": "evidence-report",
+      "category": "Governance",
+      "description": "Normalize security findings into an auditable report with source provenance, severity, confidence, coverage and explicit verification status; use for audit summaries, handoffs and risk communication. Not for discovering new findings; run a review skill first.",
+      "path": "skills/evidence-report/SKILL.md",
+      "related": [
+        "security-orchestrator",
+        "vulnerability-triage",
+        "patch-verification"
+      ],
+      "example": "Summarize a supplied fictional audit with one confirmed and one suspected issue, plus a blocked coverage area."
+    }
+  ]
+}
