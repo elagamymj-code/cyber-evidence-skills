@@ -4,7 +4,7 @@
 
 Cyber Evidence Skills is a repository of 20 independently usable Agent Skills, designed for security engineers and software teams who need actionable findings, explicit scope, honest uncertainty, and verifiable remediation instead of a generic security checklist.
 
-> Development preview v0.1.1. This is a skill library, not an automated vulnerability scanner, agent runtime, certification, or replacement for human security review.
+> Development preview v0.1.2. This is a skill library, not an automated vulnerability scanner, agent runtime, certification, or replacement for human security review.
 
 ## What is different?
 

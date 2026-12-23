@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Secure code review now checks the failure paths of its own proposed fixes and states whether a fix was run.
+
 ## 0.1.1
 
 - Gate: an asset with no checked coverage, or a serious observation or unrated finding, can no longer yield candidate-for-human-review; output lists unresolved findings.

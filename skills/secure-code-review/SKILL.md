@@ -23,7 +23,7 @@ Perform only authorized defensive work. Default to read-only review of user-supp
 2. Review changed files and dependent callers/callees; follow data from untrusted inputs to security-sensitive operations, noting validation and encoding at each boundary.
 3. Inspect authorization, session handling, data access, output encoding, cryptographic API use, error paths and security-relevant defaults. Prefer framework-supported mechanisms.
 4. Distinguish reachable code from dead code, test-only fixtures, generated sources and mitigated paths; record counterevidence.
-5. Where a concern is supported, cite file and line or immutable revision, describe the violated invariant, impact and smallest safe remediation.
+5. Where a concern is supported, cite file and line or immutable revision, describe the violated invariant, impact and smallest safe remediation. Check each proposed fix's own failure paths (early return, abort, exception): open transactions, locks, connections and partial writes must be rolled back or released. Say whether the fix was run or only reasoned about.
 6. Suggest regression tests using synthetic data and clearly state whether tests were read, drafted, or actually run.
 
 ## Quality gates
